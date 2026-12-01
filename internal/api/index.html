@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>混凝土配合比设计服务 · JGJ 55-2011</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --fg:#1c2733; --muted:#5d6b7a; --line:#dce3ea;
+    --accent:#0b6e4f; --accent-weak:#e3f3ec; --accent-fg:#ffffff;
+    --warn-bg:#fff6e5; --warn-line:#e0a92e; --warn-fg:#7a5400;
+    --err-bg:#fdecec; --err-line:#d64545; --err-fg:#8a1f1f;
+    --code-bg:#f0f3f7; --shadow:0 1px 3px rgba(20,40,60,.08),0 4px 16px rgba(20,40,60,.06);
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#12181f; --card:#1b242e; --fg:#e6edf4; --muted:#9fb0c0; --line:#303d4b;
+      --accent:#35c08d; --accent-weak:#16352b; --accent-fg:#06231a;
+      --warn-bg:#332a12; --warn-line:#c9962e; --warn-fg:#f0d48a;
+      --err-bg:#3a1d1d; --err-line:#e06a6a; --err-fg:#f3b4b4;
+      --code-bg:#222d39; --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.3);
+      color-scheme:dark;
+    }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--fg);
+    font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+  }
+  header.topbar{
+    max-width:1320px;margin:0 auto 14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  }
+  header.topbar h1{font-size:20px;margin:0;letter-spacing:.5px}
+  header.topbar .std{color:var(--accent);font-weight:600;font-size:13px}
+  header.topbar .api{margin-left:auto;color:var(--muted);font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .layout{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(340px,430px) 1fr;gap:16px;align-items:start}
+  @media (max-width:980px){.layout{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px;margin-bottom:16px;min-width:0}
+  .card h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  .card h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--accent)}
+  fieldset{border:0;padding:0;margin:0 0 14px}
+  legend{font-weight:600;font-size:13px;color:var(--muted);margin-bottom:8px;padding:0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .field{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .field.full{grid-column:1/-1}
+  label{font-size:12.5px;color:var(--muted)}
+  label .req{color:var(--err-line);margin-left:2px}
+  input,select{
+    width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);
+    font-size:14px;font-family:inherit;outline:none;
+  }
+  input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-weak)}
+  input[type=range]{padding:0;height:34px;background:transparent;border:0}
+  .check{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--fg);cursor:pointer}
+  .check input{width:auto}
+  details{border:1px solid var(--line);border-radius:9px;padding:0 12px;margin:10px 0;background:var(--bg)}
+  details summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:13.5px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  details summary::after{content:"▸";color:var(--muted);transition:transform .15s}
+  details[open] summary::after{transform:rotate(90deg)}
+  details .body{padding:0 0 12px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  button{
+    font:inherit;font-weight:600;border-radius:9px;padding:11px 18px;cursor:pointer;border:1px solid transparent;
+  }
+  button.primary{background:var(--accent);color:var(--accent-fg);flex:1;min-width:160px}
+  button.primary:disabled{opacity:.6;cursor:wait}
+  button.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+  button.ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .error-box{background:var(--err-bg);border:1px solid var(--err-line);color:var(--err-fg);border-radius:9px;padding:10px 12px;margin-top:12px;font-size:13px;white-space:pre-wrap}
+  .empty{color:var(--muted);text-align:center;padding:48px 20px;border-style:dashed}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+  @media (max-width:560px){.cards{grid-template-columns:repeat(2,1fr)}}
+  .metric{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+  .metric .k{font-size:12px;color:var(--muted)}
+  .metric .v{font-size:22px;font-weight:700;color:var(--accent);margin-top:2px;font-variant-numeric:tabular-nums}
+  .metric .u{font-size:12px;color:var(--muted);font-weight:400}
+  .metric .sub{font-size:11.5px;color:var(--muted);margin-top:2px;word-break:break-all}
+  .warns{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+  .warns h3{margin:0 0 6px;font-size:13.5px;color:var(--warn-fg)}
+  .warns ul{margin:0;padding-left:18px;color:var(--warn-fg);font-size:12.8px}
+  .warns li{margin:3px 0}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+  th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  thead th{background:var(--code-bg);font-weight:700;position:sticky;top:0}
+  tbody tr:last-child td{border-bottom:0}
+  td.num{font-variant-numeric:tabular-nums;font-weight:600}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;background:var(--accent-weak);color:var(--accent);font-weight:600}
+  .tag.dry{background:var(--code-bg);color:var(--muted)}
+  .tag.wet{background:#e8f0fe;color:#1a56c4}
+  @media (prefers-color-scheme:dark){.tag.wet{background:#1d2f4d;color:#9cc0ff}}
+  ol.steps{list-style:none;margin:0;padding:0;counter-reset:step}
+  ol.steps li{border-left:3px solid var(--line);padding:0 0 14px 14px;position:relative;margin-left:6px}
+  ol.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:-13px;top:0;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .step-head{font-weight:700;font-size:13.5px}
+  .step-stage{color:var(--accent);font-size:12px;margin-right:6px}
+  .step-detail{color:var(--muted);font-size:12.8px;margin-top:3px;word-break:break-word}
+  .step-formula{display:block;margin-top:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:var(--code-bg);border-radius:6px;padding:4px 8px;overflow-x:auto}
+  .tables-grid{display:grid;grid-template-columns:1fr;gap:14px}
+  .tbl-title{font-weight:700;font-size:13px;margin:0 0 6px}
+  .tbl-note{font-size:12px;color:var(--muted);margin:6px 0 0}
+  footer{max-width:1320px;margin:8px auto 0;color:var(--muted);font-size:12px;text-align:center}
+  .hidden{display:none!important}
+  .pill-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <h1>商品混凝土配合比设计服务</h1>
+  <span class="std">依据 JGJ 55-2011 / GB 50010</span>
+  <span class="api">POST /api/v1/design</span>
+</header>
+
+<main class="layout">
+  <!-- ================= 输入 ================= -->
+  <section class="card">
+    <h2>设计输入（技术员填写）</h2>
+    <form id="mixForm" autocomplete="off">
+      <fieldset>
+        <legend>四个必填参数</legend>
+        <div class="grid">
+          <div class="field">
+            <label>强度等级<span class="req">*</span></label>
+            <select id="grade">
+              <option>C15</option><option>C20</option><option selected>C30</option>
+              <option>C35</option><option>C40</option><option>C45</option>
+              <option>C50</option><option>C55</option><option>C60</option>
+              <option>C65</option><option>C70</option><option>C80</option><option>C100</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>坍落度 (mm)<span class="req">*</span></label>
+            <input id="slump" type="number" min="1" max="300" step="any" value="160" required>
+          </div>
+          <div class="field">
+            <label>骨料最大粒径 (mm)<span class="req">*</span></label>
+            <select id="maxSize">
+              <option value="10">10（卵石列）</option>
+              <option value="16">16（碎石列）</option>
+              <option value="20">20</option>
+              <option value="25" selected>25（插值）</option>
+              <option value="31.5">31.5</option>
+              <option value="40">40</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>水泥实测 28d 强度 (MPa)<span class="req">*</span></label>
+            <input id="fce" type="number" min="10" max="120" step="any" value="48.0" required>
+          </div>
+          <div class="field">
+            <label>粗骨料品种</label>
+            <select id="aggType">
+              <option value="crushed" selected>碎石</option>
+              <option value="pebble">卵石</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>环境类别（耐久性限值）</label>
+            <select id="env">
+              <option value="I" selected>一类 · 室内干燥 (W/B≤0.60)</option>
+              <option value="IIa">二a · 潮湿/露天 (≤0.55)</option>
+              <option value="IIb">二b · 干湿交替/冻融 (≤0.50)</option>
+              <option value="IIIa">三a · 水位变动/除冰盐 (≤0.45)</option>
+              <option value="IIIb">三b · 盐渍土/海岸 (≤0.40)</option>
+              <option value="custom">自定义（下方填限值）</option>
+            </select>
+          </div>
+          <div class="field full" id="customWBWrap" hidden>
+            <label>自定义最大水胶比（0.20~0.80）</label>
+            <input id="customWB" type="number" min="0.2" max="0.8" step="any" placeholder="如 0.42">
+          </div>
+        </div>
+      </fieldset>
+
+      <details>
+        <summary>结构、计算方法与砂率选项</summary>
+        <div class="body">
+          <div class="grid">
+            <div class="field">
+              <label>结构类型（最小胶材用量表）</label>
+              <select id="structType">
+                <option value="reinforced" selected>钢筋混凝土</option>
+                <option value="plain">素混凝土</option>
+                <option value="prestressed">预应力混凝土</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>水泥品种（粉煤灰限量）</label>
+              <select id="cementType">
+                <option value="ordinary" selected>普通硅酸盐 P·O</option>
+                <option value="silicate">硅酸盐 P·I/II</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>计算方法</label>
+              <select id="method">
+                <option value="mass" selected>质量法（假定容重）</option>
+                <option value="volume">体积法（材料密度）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>假定拌合物容重 (kg/m³)</label>
+              <input id="density" type="number" min="2000" max="2800" step="1" value="2400">
+            </div>
+            <div class="field">
+              <label>砂类型（用水量注1调整）</label>
+              <select id="sandType">
+                <option value="medium" selected>中砂（表基准）</option>
+                <option value="fine">细砂（用水 +5~10）</option>
+                <option value="coarse">粗砂（用水 -5~10）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>砂率区间取值位置：<span id="sandPosLabel">中值 0.50</span></label>
+              <input id="sandPos" type="range" min="0" max="1" step="0.05" value="0.5">
+            </div>
+            <div class="field">
+              <label>砂率附加调整（百分点，人工砂/级配）</label>
+              <input id="sandAdjust" type="number" step="any" value="0">
+            </div>
+            <div class="field">
+              <label>人工指定最终砂率 (%)（留空=查表插值）</label>
+              <input id="sandOverride" type="number" min="15" max="60" step="any" placeholder="如 37">
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details open>
+        <summary>外加剂（默认聚羧酸减水剂参数）</summary>
+        <div class="body">
+          <label class="check"><input type="checkbox" id="admEnabled" checked> 掺外加剂</label>
+          <div class="grid" style="margin-top:8px">
+            <div class="field full">
+              <label>外加剂名称</label>
+              <input id="admName" type="text" value="聚羧酸高性能减水剂">
+            </div>
+            <div class="field">
+              <label>减水率 β (%)</label>
+              <input id="admReduction" type="number" min="0" max="60" step="1" value="20">
+            </div>
+            <div class="field">
+              <label>掺量 β_a（占胶材 %）</label>
+              <input id="admDosage" type="number" min="0" max="5" step="any" value="1.2">
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>粉煤灰（可选，按取代系数折算）</summary>
+        <div class="body">
+          <label class="check"><input type="checkbox" id="faEnabled"> 掺粉煤灰</label>
+          <div class="grid" style="margin-top:8px">
+            <div class="field">
+              <label>粉煤灰等级（γf 取值）</label>
+              <select id="faGrade">
+                <option value="I">Ⅰ级（取上限）</option>
+                <option value="II" selected>Ⅱ级（取上限）</option>
+                <option value="III">Ⅲ级（取下限）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>折算方式</label>
+              <select id="faMode">
+                <option value="ratio" selected>掺量法（β_f 占胶材）</option>
+                <option value="super">超量取代法（β 取代率 × δ 系数）</option>
+              </select>
+            </div>
+            <div class="field" id="faRatioWrap">
+              <label>粉煤灰掺量 β_f (%)</label>
+              <input id="faRatio" type="number" min="0" max="60" step="1" value="20">
+            </div>
+            <div class="field" id="faBetaWrap" hidden>
+              <label>取代水泥率 β (%)</label>
+              <input id="faBeta" type="number" min="0" max="60" step="1" value="20">
+            </div>
+            <div class="field" id="faDeltaWrap" hidden>
+              <label>超量取代系数 δ (1.0~3.0)</label>
+              <input id="faDelta" type="number" min="1" max="3" step="any" value="1.3">
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>工地含水率与每盘配料（施工配合比）</summary>
+        <div class="body">
+          <div class="grid">
+            <div class="field">
+              <label>砂含水率 (%)（工地报）</label>
+              <input id="sandMoist" type="number" min="0" max="30" step="any" placeholder="如 5.0">
+            </div>
+            <div class="field">
+              <label>石含水率 (%)（工地报）</label>
+              <input id="stoneMoist" type="number" min="0" max="30" step="any" placeholder="如 1.0">
+            </div>
+            <div class="field">
+              <label>每盘水泥用量 (kg，可选)</label>
+              <input id="batchCement" type="number" min="0" step="1" placeholder="如 300">
+            </div>
+            <div class="field">
+              <label>试拌实测容重 (kg/m³，可选校正 δ)</label>
+              <input id="measuredDensity" type="number" min="1800" max="2900" step="1" placeholder="如 2380">
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="actions">
+        <button class="primary" type="submit" id="calcBtn">计算每立方米配合比</button>
+        <button class="ghost" type="button" id="exampleBtn">填入完整示例</button>
+      </div>
+      <div id="formError" class="error-box" hidden></div>
+    </form>
+  </section>
+
+  <!-- ================= 结果 ================= -->
+  <section class="result-col" style="min-width:0">
+    <div id="placeholder" class="card empty">
+      <div style="font-size:40px">🏗️</div>
+      <p>输入强度等级、坍落度、骨料最大粒径与水泥实测强度后，<br>服务将按 JGJ 55-2011 输出每 m³ 水泥 / 水 / 砂 / 石 / 外加剂用量，<br>并给出水胶比取严过程、砂率插值、粉煤灰折算与含水率施工换算。</p>
+    </div>
+
+    <div id="result" hidden>
+      <div class="cards" id="metricCards"></div>
+      <div class="warns" id="warnBox" hidden><h3>⚠️ 提示与校核</h3><ul id="warnList"></ul></div>
+
+      <div class="card">
+        <h2>实验室配合比（每立方米，干燥骨料基准）</h2>
+        <div class="table-wrap">
+          <table id="mixTable">
+            <thead><tr><th>材料</th><th>用量 (kg/m³，悬停看相对水泥比)</th><th>依据/说明</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" id="constructCard" hidden>
+        <h2>施工配合比（按现场含水率换算，每 m³ 投料）</h2>
+        <div class="table-wrap">
+          <table id="constructTable">
+            <thead><tr><th>项目</th><th>数值</th><th>单位</th><th>换算说明</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="batchBox"></div>
+      </div>
+
+      <div class="card" id="batchCard" hidden>
+        <h2>每盘配料单</h2>
+        <div class="table-wrap"><table id="batchTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card">
+        <h2>计算过程（可审计）</h2>
+        <ol class="steps" id="stepsList"></ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>规程查表数据</h2>
+      <details id="tablesDetails">
+        <summary>展开查看服务内置的 JGJ 55-2011 表格</summary>
+        <div class="tables-grid" id="tablesGrid" style="margin-top:12px"><p class="tbl-note">加载中…</p></div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  混凝土配合比设计 Go 服务 · 计算依据 JGJ 55-2011《普通混凝土配合比设计规程》、GB 50010-2010 表3.5.3 · 理论结果须经试配验证
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const f1 = v => (v===null||v===undefined||Number.isNaN(v)) ? '—' : (Math.round(v*10)/10).toFixed(1);
+const f2 = v => (v===null||v===undefined||Number.isNaN(v)) ? '—' : v.toFixed(2);
+
+// 环境自定义限值联动
+$('env').addEventListener('change', () => {
+  $('customWBWrap').hidden = $('env').value !== 'custom';
+});
+// 粉煤灰模式联动
+function faModeSync(){
+  const superMode = $('faMode').value === 'super';
+  $('faRatioWrap').hidden = superMode;
+  $('faBetaWrap').hidden = !superMode;
+  $('faDeltaWrap').hidden = !superMode;
+}
+$('faEnabled').addEventListener('change', () => { $('faMode').disabled = !$('faEnabled'); });
+$('faMode').addEventListener('change', faModeSync);
+faModeSync();
+$('sandPos').addEventListener('input', e => {
+  const p = Number(e.target.value);
+  const label = p<=0.01?'下限':p>=0.99?'上限':Math.abs(p-0.5)<0.01?'中值':p.toFixed(2);
+  $('sandPosLabel').textContent = label + ' ' + p.toFixed(2);
+});
+
+function buildPayload(){
+  const p = {
+    grade: $('grade').value,
+    slump: Number($('slump').value),
+    maxAggregateSize: Number($('maxSize').value),
+    cementStrength: Number($('fce').value),
+    aggregateType: $('aggType').value,
+    structuralType: $('structType').value,
+    cementType: $('cementType').value,
+    method: $('method').value,
+    sandType: $('sandType').value,
+    sandRatioPosition: Number($('sandPos').value),
+    sandRatioAdjustment: Number($('sandAdjust').value || 0),
+  };
+  if ($('env').value === 'custom') {
+    const wb = Number($('customWB').value);
+    if (wb>0) p.maxWaterBinderRatio = wb;
+  } else {
+    p.environment = $('env').value;
+  }
+  const dens = Number($('density').value);
+  if (dens>0) p.assumedDensity = dens;
+  const ov = $('sandOverride').value;
+  if (ov!=='') p.sandRatioOverride = Number(ov);
+
+  p.admixture = $('admEnabled').checked ? {
+    enabled: true,
+    name: $('admName').value || '外加剂',
+    waterReductionRate: Number($('admReduction').value)/100,
+    dosageRate: Number($('admDosage').value)/100
+  } : { enabled:false };
+
+  if ($('faEnabled').checked) {
+    const fa = { enabled:true, grade:$('faGrade').value, mode:$('faMode').value };
+    if (fa.mode==='ratio') fa.ratio = Number($('faRatio').value)/100;
+    else {
+      fa.replaceCementRatio = Number($('faBeta').value)/100;
+      fa.superCoeff = Number($('faDelta').value);
+    }
+    p.flyAsh = fa;
+  }
+  const sm = $('sandMoist').value, st = $('stoneMoist').value;
+  if (sm!=='' || st!=='') p.moisture = { sandPercent: Number(sm||0), stonePercent: Number(st||0) };
+  const bc = $('batchCement').value;
+  if (bc!=='') p.batchCementKg = Number(bc);
+  const md = $('measuredDensity').value;
+  if (md!=='') p.measuredDensity = Number(md);
+  return p;
+}
+
+function row(label, value, unit, note, cls){
+  return `<tr><td>${label}</td><td class="num ${cls||''}">${value}</td><td>${unit||''}</td><td style="white-space:normal;color:var(--muted)">${note||''}</td></tr>`;
+}
+
+function render(r){
+  $('placeholder').hidden = true;
+  $('result').hidden = false;
+  $('formError').hidden = true;
+
+  // 指标卡
+  const cards = [
+    {k:'配制强度 fcu,0', v:f2(r.targetStrength), u:'MPa', sub:r.targetStrengthBasis},
+    {k:'采用水胶比 W/B', v:f2(r.designWaterBinderRatio), u:'', sub:`强度直算 ${f2(r.strengthWaterBinderRatioRaw)}；耐久限值 ${f2(r.durabilityMaxWaterBinderRatio)}（${r.waterBinderGovernedBy==='durability'?'耐久性':'强度'}控制）`},
+    {k:'每 m³ 用水量', v:f1(r.water), u:'kg', sub:`查表 ${f1(r.waterLookup.tableWater)}${r.waterReductionRate?`，减水 ${(r.waterReductionRate*100).toFixed(0)}%`:''}`},
+    {k:'采用砂率 βs', v:f1(r.sandRatioUsed), u:'%', sub:`表区间 ${f1(r.sandRatio.rangeLow)}~${f1(r.sandRatio.rangeHigh)}%`+ (r.sandRatio.slumpAdjustment?`，坍落度+${f1(r.sandRatio.slumpAdjustment)}`:'')},
+  ];
+  $('metricCards').innerHTML = cards.map(c =>
+    `<div class="metric"><div class="k">${c.k}</div><div class="v">${c.v} <span class="u">${c.u}</span></div><div class="sub">${c.sub}</div></div>`).join('');
+
+  // 警告
+  if (r.warnings && r.warnings.length){
+    $('warnBox').hidden = false;
+    $('warnList').innerHTML = r.warnings.map(w=>`<li>${escapeHtml(w)}</li>`).join('');
+  } else $('warnBox').hidden = true;
+
+  // 实验室配合比
+  const cm0 = r.labMix.cement || 1;
+  const mixRows = [
+    {name:'水泥', v:r.labMix.cement, unit:'kg/m³', key:'cement', note:`实测强度 ${r.cementStrength} MPa；${r.structuralType==='reinforced'?'钢筋混凝土':r.structuralType}`},
+    ...(r.labMix.flyAsh>0.05 ? [{name:'粉煤灰', v:r.labMix.flyAsh, unit:'kg/m³', key:'flyAsh', note:`${r.flyAshMode==='super'?'超量取代法':'掺量法'}，占胶材 ${(r.flyAshRatioActual*100).toFixed(1)}%，γf=${f2(r.gammaF)}`}] : []),
+    {name:'水', v:r.labMix.water, unit:'kg/m³', key:'water', note:r.waterReductionRate ? `查表 ${f1(r.waterLookup.tableWater)} 后减水 ${(r.waterReductionRate*100).toFixed(0)}%` : '表5.2.1-2 查表'},
+    {name:'外加剂', v:r.labMix.admixture, unit:'kg/m³', key:'admixture', note:r.admixtureName ? `${r.admixtureName}，掺量 ${(r.admixtureDosageRate*100).toFixed(2)}%（占胶材 ${f1(r.binder)}kg）` : '不掺'},
+    {name:'砂（细骨料）', v:r.labMix.sand, unit:'kg/m³', key:'sand', note:`砂率 ${f1(r.sandRatioUsed)}%`},
+    {name:'石（粗骨料）', v:r.labMix.stone, unit:'kg/m³', key:'stone', note:`最大粒径 ${r.maxAggregateSize} mm · ${r.aggregateType==='crushed'?'碎石':'卵石'}`},
+    {name:'合计', v:r.labMix.totalMass, unit:'kg/m³', key:'totalMass', note:r.densityCorrection?.applied ? `已按实测密度校正 δ=${r.densityCorrection.factor}` : (r.method==='volume'?'体积法平衡':'质量法假定容重 2400 附近')},
+  ];
+  $('mixTable').querySelector('tbody').innerHTML = mixRows.map((m,i)=>{
+    const ratio = (m.key!=='totalMass' && r.labMix.cement>0) ? ` title="相对水泥 1 : ${(m.v/r.labMix.cement).toFixed(3)}"` : '';
+    const tag = i===mixRows.length-1 ? ' <span class="tag">合计</span>' : '';
+    return `<tr><td>${m.name}${tag}</td><td class="num"${ratio}>${f1(m.v)} <span style="color:var(--muted);font-weight:400;font-size:12px">${m.unit}</span></td><td style="white-space:normal;color:var(--muted)">${m.note}</td></tr>`;
+  }).join('');
+
+  // 施工配合比
+  const cm = r.constructionMix;
+  if (cm){
+    $('constructCard').hidden = false;
+    const crows = [
+      row('湿砂（称量）', f1(cm.wetSand), 'kg/m³', `干砂 ${f1(r.labMix.sand)} ×(1+${cm.sandMoisturePercent}%)`, 'wet'),
+      row('湿石（称量）', f1(cm.wetStone), 'kg/m³', `干石 ${f1(r.labMix.stone)} ×(1+${cm.stoneMoisturePercent}%)`, 'wet'),
+      row('砂带入水', f1(cm.sandWater), 'kg/m³', `砂含水 ${cm.sandMoisturePercent}%`),
+      row('石带入水', f1(cm.stoneWater), 'kg/m³', `石含水 ${cm.stoneMoisturePercent}%`),
+      row('现场补加水', f1(cm.addedWater), 'kg/m³', `设计用水 ${f1(r.labMix.water)} − 骨料带入水 ${f1(cm.sandWater+cm.stoneWater)}`),
+      row('水泥', f1(cm.cement), 'kg/m³', '含水率换算不改变胶材'),
+      ...(cm.flyAsh>0.05?[row('粉煤灰', f1(cm.flyAsh), 'kg/m³','')]:[]),
+      row('外加剂', f1(cm.admixture), 'kg/m³', '按胶材掺量，液体剂建议计入总水量复核'),
+    ];
+    $('constructTable').querySelector('tbody').innerHTML = crows.join('');
+  } else $('constructCard').hidden = true;
+
+  // 每盘（有施工换算时优先用含湿料/补加水的施工批次）
+  const b = (cm && cm.batch) || r.batch;
+  if (b){
+    $('batchCard').hidden = false;
+    const bt = $('batchTable');
+    bt.tHead.innerHTML = '<tr><th>配料行</th><th>水泥</th><th>粉煤灰</th><th>水/补加水</th><th>外加剂</th><th>砂</th><th>石</th></tr>';
+    let body = `<tr><td>实验室基准（每盘水泥 ${f1(b.batchCementKg)} kg，放大系数 ${b.scale}）</td>`+
+      `<td class="num">${f1(b.cement)}</td><td class="num">${f1(b.flyAsh)}</td><td class="num">${f1(b.water)}</td>`+
+      `<td class="num">${f1(b.admixture)}</td><td class="num">${f1(b.sand)}</td><td class="num">${f1(b.stone)}</td></tr>`;
+    if (b.wetSand!=null){
+      body += `<tr><td>施工投料（按含水率）</td><td class="num">${f1(b.cement)}</td><td class="num">${f1(b.flyAsh)}</td>`+
+        `<td class="num" style="color:#1a56c4">${f1(b.addedWater)}</td><td class="num">${f1(b.admixture)}</td>`+
+        `<td class="num" style="color:#1a56c4">${f1(b.wetSand)} 湿砂</td><td class="num" style="color:#1a56c4">${f1(b.wetStone)} 湿石</td></tr>`;
+    }
+    bt.tBodies[0].innerHTML = body;
+  } else $('batchCard').hidden = true;
+
+  // 步骤
+  $('stepsList').innerHTML = (r.steps||[]).map(s => `
+    <li>
+      <div class="step-head"><span class="step-stage">${escapeHtml(s.stage)}</span>${escapeHtml(s.title)}</div>
+      ${s.formula?`<code class="step-formula">${escapeHtml(s.formula)}</code>`:''}
+      <div class="step-detail">${escapeHtml(s.detail||'')}${s.value?`<br><strong style="color:var(--accent)">${escapeHtml(s.value)}</strong>`:''}</div>
+    </li>`).join('');
+}
+
+function escapeHtml(s){ return String(s??'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+async function submitDesign(e){
+  e.preventDefault();
+  const btn = $('calcBtn'); btn.disabled = true; btn.textContent = '计算中…';
+  $('formError').hidden = true;
+  try{
+    const res = await fetch('/api/v1/design',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(buildPayload())});
+    const data = await res.json();
+    if (!res.ok){ $('formError').textContent = data.error || ('请求失败 '+res.status); $('formError').hidden=false; return; }
+    render(data);
+    $('result').scrollIntoView({behavior:'smooth', block:'start'});
+  }catch(err){
+    $('formError').textContent = '网络/服务错误: '+err.message; $('formError').hidden=false;
+  }finally{ btn.disabled=false; btn.textContent='计算每立方米配合比'; }
+}
+$('mixForm').addEventListener('submit', submitDesign);
+
+// 完整示例（陕西交通厅转载《混凝土》杂志 C30 泵送粉煤灰算例 + 含水率）
+$('exampleBtn').addEventListener('click', () => {
+  $('grade').value='C30'; $('slump').value=180; $('maxSize').value='25'; $('fce').value=47.0;
+  $('aggType').value='crushed'; $('env').value='I'; $('env').dispatchEvent(new Event('change'));
+  $('density').value=2380; $('sandPos').value=0.5; $('sandPos').dispatchEvent(new Event('input'));
+  $('admEnabled').checked=true; $('admName').value='聚羧酸高性能减水剂'; $('admReduction').value=25; $('admDosage').value=2.0;
+  $('faEnabled').checked=true; $('faGrade').value='II'; $('faMode').value='ratio'; faModeSync(); $('faRatio').value=30;
+  $('sandMoist').value=4.5; $('stoneMoist').value=1.2; $('batchCement').value=300;
+  $('mixForm').requestSubmit();
+});
+
+// 查表数据渲染
+async function loadTables(){
+  try{
+    const t = await (await fetch('/api/v1/tables')).json();
+    const sr = t.sandRatioTable.data.crushed;
+    let sandHtml = `<p class="tbl-title">${t.sandRatioTable.table}（碎石，%）</p>
+      <div class="table-wrap"><table><thead><tr><th>W/B</th>${sr.sizes.map(s=>`<th>粒径 ${s}</th>`).join('')}</tr></thead><tbody>`;
+    t.sandRatioTable.wbrRows.forEach((wb,i)=>{
+      sandHtml += `<tr><td>${wb.toFixed(2)}</td>${sr.cells[i].map(c=>`<td class="num">${c[0]}~${c[1]}</td>`).join('')}</tr>`;
+    });
+    sandHtml += `</tbody></table></div><p class="tbl-note">${t.sandRatioTable.slumpRule}</p>`;
+
+    const wt = t.waterTablePlastic;
+    let waterHtml = `<p class="tbl-title" style="margin-top:14px">${wt.table}（碎石，kg/m³）</p>
+      <div class="table-wrap"><table><thead><tr><th>坍落度档</th>${wt.sizes.crushed.map(s=>`<th>粒径 ${s}</th>`).join('')}</tr></thead><tbody>`;
+    wt.bands.forEach((b,i)=>{
+      const name=['10~30','35~50','55~70','75~90'][i];
+      waterHtml += `<tr><td>${name} mm</td>${b.crushed.map(v=>`<td class="num">${v}</td>`).join('')}</tr>`;
+    });
+    waterHtml += `</tbody></table></div><p class="tbl-note">${wt.slumpOver90Rule}；${wt.sandNote}</p>`;
+
+    let envHtml = `<p class="tbl-title" style="margin-top:14px">环境类别最大水胶比（GB 50010 表3.5.3）与最小胶材（JGJ55 表3.0.4，钢筋混凝土）</p>
+      <div class="table-wrap"><table><thead><tr><th>环境</th><th>最大 W/B</th><th>最低强度</th><th>最小胶材 kg/m³</th></tr></thead><tbody>`;
+    t.environments.forEach(e=>{
+      const mb = t.minBinderTable.rows.find(r=>Math.abs(r.maxWB-e.maxWaterBinderRatio)<0.001) ||
+                 t.minBinderTable.rows.reduce((a,b)=>Math.abs(b.maxWB-e.maxWaterBinderRatio)<Math.abs(a.maxWB-e.maxWaterBinderRatio)?b:a);
+      envHtml += `<tr><td>${e.key} ${e.name}</td><td class="num">${e.maxWaterBinderRatio.toFixed(2)}</td><td>≥C${e.minStrengthGrade}</td><td class="num">${mb?mb.reinforced:'—'}</td></tr>`;
+    });
+    envHtml += `</tbody></table></div>`;
+    $('tablesGrid').innerHTML = sandHtml + waterHtml + envHtml;
+  }catch(e){ $('tablesGrid').innerHTML = '<p class="tbl-note">表格数据加载失败: '+escapeHtml(e.message)+'</p>'; }
+}
+loadTables();
+</script>
+</body>
+</html>

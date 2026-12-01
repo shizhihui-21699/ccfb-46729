@@ -1,0 +1,9 @@
+.git
+.gitignore
+bin/
+*.test
+*.out
+Dockerfile
+Makefile
+README.md
+examples/

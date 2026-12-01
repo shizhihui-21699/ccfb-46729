@@ -1,0 +1,26 @@
+{
+  "grade": "C30",
+  "slump": 180,
+  "maxAggregateSize": 25,
+  "cementStrength": 47.0,
+  "aggregateType": "crushed",
+  "structuralType": "reinforced",
+  "environment": "I",
+  "assumedDensity": 2380,
+  "method": "mass",
+  "sandRatioPosition": 0.5,
+  "admixture": {
+    "enabled": true,
+    "name": "聚羧酸高性能减水剂",
+    "waterReductionRate": 0.25,
+    "dosageRate": 0.02
+  },
+  "flyAsh": {
+    "enabled": true,
+    "grade": "II",
+    "mode": "ratio",
+    "ratio": 0.30
+  },
+  "moisture": { "sandPercent": 4.5, "stonePercent": 1.2 },
+  "batchCementKg": 300
+}

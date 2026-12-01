@@ -1,0 +1,15 @@
+{
+  "grade": "C40",
+  "slump": 120,
+  "maxAggregateSize": 31.5,
+  "cementStrength": 52.5,
+  "aggregateType": "crushed",
+  "environment": "IIb",
+  "admixture": {
+    "enabled": true,
+    "name": "聚羧酸高性能减水剂",
+    "waterReductionRate": 0.22,
+    "dosageRate": 0.014
+  },
+  "moisture": { "sandPercent": 6.0, "stonePercent": 0.8 }
+}
